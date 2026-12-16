@@ -301,3 +301,28 @@
  .copilot-chat{padding:18px}.copilot-chat p{font-size:16px}.chat-beaver img{width:76px}.moods{gap:6px}.moods span{font-size:12px}
 }
 @media(max-width:480px){.features{grid-template-columns:minmax(0,1fr)}.feature{min-height:0}}
+
+/* Generic Beaver 4x4 from the app launch screen; larger vehicle artwork. */
+#vehicules>.wrap{max-width:1440px}
+.beaver-vehicle-gallery .vehicle strong{font-size:clamp(26px,2.4vw,36px)}
+.beaver-vehicle-gallery .vehicle small{font-size:16px}
+.notice{font-size:14px!important;color:#b3c7bc!important}
+.journey-scene{height:78svh}
+.journey-scene .section-landscape img{object-position:center 60%}
+@media(max-width:760px){
+ .welcome-hero .ignition-stage{aspect-ratio:898/930}
+ .grid.beaver-vehicle-gallery{margin-inline:-6.8vw;gap:14px!important}
+ .beaver-vehicle-gallery .vehicle{aspect-ratio:4/3;border-radius:0;border-inline:0}
+ .beaver-vehicle-gallery .vehicle .info{padding:20px 6.8vw}
+ .photo{margin-inline:-6.8vw}.photo,.photo img{border-radius:0!important}
+ .journey-scene{aspect-ratio:1/1;height:auto}
+}
+#vehicules{padding-inline:3.5%}
+.journey-scene,.journey-scene.landscape-section{height:auto;min-height:0;max-height:86svh;aspect-ratio:16/9;padding-bottom:34px}
+.journey-caption p{margin:0;text-shadow:0 2px 14px #000c}.journey-caption .eyebrow{margin-bottom:8px;text-shadow:0 1px 8px #000}
+@media(max-width:760px){
+ #vehicules{padding-inline:6.8%}
+ .journey-scene,.journey-scene.landscape-section{aspect-ratio:4/3;padding-bottom:18px}
+ .welcome-copy{text-align:center}.welcome-title .welcome-logo{margin-inline:auto}.welcome-actions{justify-content:center}
+}
+.journey-scene .journey-caption{margin:auto auto 0}

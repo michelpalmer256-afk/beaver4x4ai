@@ -53,7 +53,7 @@ with sync_playwright() as p:
     for mode in ['reduced','slow','failed','no-js']:
         page=browser.new_page(locale='en-GB' if language=='en' else 'fr-FR',reduced_motion='reduce' if mode=='reduced' else 'no-preference',java_script_enabled=mode!='no-js')
         if mode=='slow':page.add_init_script('Object.defineProperty(navigator,"hardwareConcurrency",{get:()=>2});')
-        if mode=='failed':page.route('**/assets/scene-front-1536.webp',lambda route:route.abort())
+        if mode=='failed':page.route('**/assets/accueil-4x4-898.webp',lambda route:route.abort())
         page.goto(base,wait_until='domcontentloaded')
         if mode=='slow':
             page.locator('.welcome-hero.is-running').wait_for()
