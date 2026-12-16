@@ -51,7 +51,6 @@ Véhicule, pneus, kilométrage, entretiens, documents et photos. → **Sur ton i
 
 ### Beaver CB
 - **Canaux publics (1 à 40)** : ton pseudo, ta présence sur le canal (heure de dernière activité), tes **messages écrits** et tes **messages vocaux** (audio) sont stockés dans l'**iCloud public** et visibles par les membres qui rejoignent ce canal.
-- **Canaux privés** : stockés dans ton **iCloud privé** et partagés seulement avec les personnes que tu invites (partage iCloud d'Apple). Les membres d'un partage peuvent voir le nom associé à leur compte iCloud, selon les réglages d'Apple.
 - Le **micro** n'est utilisé que pendant que tu maintiens le bouton ÉMETTRE.
 
 ### Club
@@ -80,7 +79,7 @@ Véhicule, pneus, kilométrage, entretiens, documents et photos. → **Sur ton i
 Dans l'app : **Profil › Réglages › Compte › Supprimer mon compte**. Cette action supprime définitivement :
 - tes publications, commentaires, réactions, inscriptions et adhésions dans le Club ;
 - tes messages (écrits et vocaux) et ta présence sur le CB ;
-- ton Garage et toutes les données Beaver de ton iCloud privé, y compris tes canaux CB privés et ta copie privée de tes signalements ;
+- ton Garage et toutes les données Beaver de ton iCloud privé, y compris ta copie privée de tes signalements ;
 - tes conversations avec le Copilote, ses souvenirs et tes réglages sur l'iPhone.
 
 Restent : les signalements que tu as envoyés (sans ton nom) et, si tu as été exclu, l'exclusion. Ton identifiant Apple n'est pas supprimé : tu peux aussi retirer Beaver 4x4 dans Réglages de l'iPhone › [ton nom] › Se connecter avec Apple.

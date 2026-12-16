@@ -50,7 +50,6 @@ Vehicle, tires, mileage, maintenance, documents and photos. → **On your iPhone
 
 ### Beaver CB
 - **Public channels (1 to 40)**: your nickname, your presence on the channel (time of last activity), your **text messages** and your **voice messages** (audio) are stored in the **public iCloud** and visible to members who join that channel.
-- **Private channels**: stored in your **private iCloud** and shared only with the people you invite (Apple iCloud sharing). Members of a share may see the name tied to each other's iCloud account, depending on Apple's settings.
 - The **microphone** is only used while you hold the TRANSMIT button.
 
 ### Club
@@ -79,7 +78,7 @@ Vehicle, tires, mileage, maintenance, documents and photos. → **On your iPhone
 In the app: **Profil › Réglages › Compte › Supprimer mon compte** (Profile › Settings › Account › Delete my account). This permanently deletes:
 - your Club posts, comments, reactions, registrations and memberships;
 - your CB messages (text and voice) and presence;
-- your Garage and all Beaver data in your private iCloud, including your private CB channels and your private copy of your reports;
+- your Garage and all Beaver data in your private iCloud, including your private copy of your reports;
 - your Copilot conversations and memory, and your settings on the iPhone.
 
 What remains: reports you sent (without your name) and, if you were banned, the ban. Your Apple ID is not deleted: you can also remove Beaver 4x4 in iPhone Settings › [your name] › Sign in with Apple.
