@@ -17,6 +17,9 @@ with sync_playwright() as p:
   assert page.locator('#depart a').count()==0
   assert page.locator('.explore-scene').count()==0
   assert page.locator('.feature').count()==9
+  # Safari once shrank these cards to their text: they must fill their column without help from stretch.
+  fill=page.evaluate('''()=>{const g=document.querySelector('.beaver-vehicle-gallery');const c=[...g.children];c.forEach(n=>n.style.justifySelf='start');const cols=getComputedStyle(g).gridTemplateColumns.split(' ').map(parseFloat);const ok=c.every(n=>Math.abs(n.getBoundingClientRect().width-cols[0])<1);c.forEach(n=>n.style.justifySelf='');return ok}''')
+  assert fill,'vehicle cards do not fill the gallery'
   assert page.locator('.moods img').count()==4
   assert page.locator('.showcase-slide').count()==3
   assert page.locator('.vehicle strong').all_text_contents()==['Franchissement','Expédition','Bivouac','Atelier']
