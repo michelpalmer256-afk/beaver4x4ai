@@ -11,13 +11,13 @@
 **Le Copilote affiche un assistant simplifié.**
 Le Copilote complet demande un iPhone compatible Apple Intelligence, avec Apple Intelligence activé dans Réglages › Apple Intelligence et Siri. Sur les autres iPhone, un assistant simplifié s'affiche.
 
-**Le CB ou le Club ne se charge pas.**
+**La CB ou le Club ne se charge pas.**
 Vérifie que tu es connecté à iCloud (Réglages › [ton nom] › iCloud) et que tu as du réseau. Dans l'app, ouvre **Profil › Réglages › Assistance › Dépannage et état des services**, puis touche « Réessayer ».
 
-**Personne ne répond sur le CB.**
-Les canaux publics vont de 1 à 40. Mets-toi d’accord sur un numéro de canal avec ton groupe avant de partir.
+**Personne ne répond sur la CB.**
+Les canaux publics vont de 1 à 40. Mets-toi d'accord sur un numéro de canal avec ton groupe avant de partir.
 
-**Comment parler sur le CB ?**
+**Comment parler sur la CB ?**
 Rejoins un canal, puis maintiens **ÉMETTRE** pour parler et relâche pour envoyer. Glisse vers le haut pour annuler. Tu peux aussi écrire un message.
 
 **Changer mon pseudo.**

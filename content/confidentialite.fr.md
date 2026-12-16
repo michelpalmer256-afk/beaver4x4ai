@@ -8,7 +8,7 @@ Beaver 4x4 est une app pour les passionnés de tout-terrain : Garage, Copilote, 
 
 - **Pas de publicité, pas de pistage, pas d'outil d'analyse.** Nous ne vendons ni ne partageons tes données.
 - **Pas de serveur à nous.** L'app utilise uniquement iCloud (CloudKit) d'Apple.
-- **Ce que tu publies dans le Club ou sur le CB est public** pour les autres membres. Le reste reste sur ton iPhone ou dans ton iCloud privé, auquel nous n'avons pas accès.
+- **Ce que tu publies dans le Club ou sur la CB est public** pour les autres membres. Le reste reste sur ton iPhone ou dans ton iCloud privé, auquel nous n'avons pas accès.
 - **Ton vrai nom n'est jamais demandé ni affiché.** Ton pseudo de départ est « Beaver-XXXX », et tu peux le changer.
 - **Âge minimum : 16 ans.**
 
@@ -47,7 +47,7 @@ Véhicule, pneus, kilométrage, entretiens, documents et photos. → **Sur ton i
 ### Je pars en sortie
 - Ton **heure de retour**, ton parcours et ton **contact de sécurité** (nom, téléphone) restent **sur ton iPhone**. Les rappels sont des notifications locales.
 - Le **SMS de sécurité** avec ta position est préparé dans l'app Messages : c'est toi qui l'envoies, directement à ton contact. Il ne passe pas par nous.
-- « **Prévenir mon groupe sur le CB** » prépare un message CB avec ta position. S'il est envoyé, il devient **public** sur le canal (voir Beaver CB).
+- « **Prévenir aussi mon groupe sur la CB** » prépare un message CB avec ta position. S'il est envoyé, il devient **public** sur le canal (voir Beaver CB).
 
 ### Beaver CB
 - **Canaux publics (1 à 40)** : ton pseudo, ta présence sur le canal (heure de dernière activité), tes **messages écrits** et tes **messages vocaux** (audio) sont stockés dans l'**iCloud public** et visibles par les membres qui rejoignent ce canal.
@@ -78,7 +78,7 @@ Véhicule, pneus, kilométrage, entretiens, documents et photos. → **Sur ton i
 
 Dans l'app : **Profil › Réglages › Compte › Supprimer mon compte**. Cette action supprime définitivement :
 - tes publications, commentaires, réactions, inscriptions et adhésions dans le Club ;
-- tes messages (écrits et vocaux) et ta présence sur le CB ;
+- tes messages (écrits et vocaux) et ta présence sur la CB ;
 - ton Garage et toutes les données Beaver de ton iCloud privé, y compris ta copie privée de tes signalements ;
 - tes conversations avec le Copilote, ses souvenirs et tes réglages sur l'iPhone.
 

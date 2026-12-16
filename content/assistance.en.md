@@ -16,7 +16,7 @@ The full Copilot requires an Apple Intelligence–compatible iPhone with Apple I
 Make sure you are signed in to iCloud (Settings › [your name] › iCloud) and have a connection. In the app, open **Profil › Réglages › Assistance › Dépannage et état des services** (Troubleshooting) and tap "Réessayer" (Retry).
 
 **Nobody answers on the CB.**
-Public channels go from 1 to 40. Agree on a channel number with your group before you leave.
+Public channels go from 1 to 40. Agree on a channel number with your group before heading out.
 
 **How do I talk on the CB?**
 Join a channel, hold **ÉMETTRE** (Transmit) to talk and release to send. Slide up to cancel. You can also type a message.
