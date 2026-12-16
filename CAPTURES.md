@@ -1,21 +1,8 @@
-# Captures officielles de l’application
+# Captures de l’application
 
-Six captures vérifiées visuellement et affichées dans cet ordre :
+Les six captures d’octobre 2026 (`assets/app-officiel-*.webp`) montrent l’ancienne
+interface à six onglets. Elles ne sont plus affichées depuis décembre 2026, mais
+restent dans Git, avec les styles et le script du carrousel (`.showcase-*`).
 
-| Écran | Original fourni | Copie WebP |
-| --- | --- | --- |
-| Accueil | IMG_9956.png | assets/app-officiel-accueil.webp |
-| Garage | IMG_9957.png | assets/app-officiel-garage.webp |
-| Copilote IA | IMG_9958.png | assets/app-officiel-copilote.webp |
-| Trails | IMG_9959.png | assets/app-officiel-trails.webp |
-| Club | IMG_9960.png | assets/app-officiel-club.webp |
-| Profil | IMG_9961.png | assets/app-officiel-profil.webp |
-
-Les fichiers ajoutés sont tous des PNG (et non les extensions initialement
-annoncées). IMG_9955.png est une autre capture d’accueil, conservée sans affichage.
-Les originaux ne sont pas modifiés. Les copies ont une largeur de 660 pixels et
-conservent les proportions intégrales (660 × 1434), sans recadrage.
-
-Les anciens assets restent dans Git, mais ne sont plus utilisés par le carrousel.
-Le carrousel conserve le défilement tactile natif, le scroll snap, les flèches,
-les touches directionnelles et les cadres avec `object-fit: contain`.
+À fournir (iPhone 17 Pro Max) : Accueil, Copilote, Trails, Beaver CB, Je pars en
+sortie, Club. Copies WebP de 660 pixels de large, proportions intégrales.

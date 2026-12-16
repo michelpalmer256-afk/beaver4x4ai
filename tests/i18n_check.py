@@ -1,12 +1,13 @@
 """Exercise static copy, SEO, browser choice, storage and responsive language navigation."""
 import os
 import subprocess
+import sys
 from pathlib import Path
 from urllib.parse import urlparse
 from playwright.sync_api import sync_playwright
 
 ROOT=Path(__file__).resolve().parents[1]
-subprocess.run(['python',str(ROOT/'scripts/build_i18n.py'),'--check'],check=True)
+subprocess.run([sys.executable,str(ROOT/'scripts/build_i18n.py'),'--check'],check=True)
 BASE=os.environ.get('BASE_URL','http://127.0.0.1:8000').rstrip('/')+'/'
 with sync_playwright() as p:
     browser=p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH','/usr/bin/chromium'),args=['--no-sandbox'])
@@ -30,24 +31,14 @@ with sync_playwright() as p:
             assert page.locator('[data-language="'+lang+'"]').get_attribute('aria-current')=='page'
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),(width,lang)
             assert page.locator('.vehicle').count()==4
-            assert page.locator('.showcase-slide').count()==6
+            assert page.locator('.moods img').count()==4
             assert 'PRÉPARE · EXPLORE · PARTAGE' in page.locator('header').inner_text()
             assert page.locator('.welcome-actions a').all_text_contents()==(['Découvrir l’application','Explorer'] if lang=='fr' else ['Discover the app','Explore'])
             assert page.locator('link[rel="alternate"][hreflang="fr"]').count()==1
             assert page.locator('link[rel="alternate"][hreflang="en"]').count()==1
             assert page.locator('meta[name="description"]').get_attribute('content')
             if lang=='en':
-                assert page.locator('.showcase-carousel').get_attribute('aria-roledescription')=='carousel'
-                assert 'ADVENTURE' in page.locator('.vehicle .info').first.evaluate('(n)=>getComputedStyle(n,"::before").content')
-                assert page.locator('.phone-title').all_text_contents()==['Home','Garage','AI Copilot','Trails','Club','Profile']
-                assert page.locator('.showcase-arrow.next').get_attribute('aria-label')=='Next preview'
-                track=page.locator('.showcase-track')
-                track.scroll_into_view_if_needed()
-                track.evaluate('(n)=>n.scrollTo({left:0,behavior:"instant"})')
-                page.wait_for_timeout(100)
-                page.locator('.showcase-arrow.next').click()
-                page.wait_for_timeout(100)
-                assert track.evaluate('(n)=>n.scrollLeft')>0
+                assert page.locator('.vehicle strong').all_text_contents()==['Rock crawling','Expedition','Camp','Workshop']
                 # Load every local image, including offscreen cards and original app captures.
                 page.locator('img').evaluate_all('(imgs)=>imgs.filter(i=>new URL(i.src).origin===location.origin).forEach(i=>i.loading="eager")')
                 assert page.locator('img').evaluate_all('async imgs=>{await Promise.all(imgs.filter(i=>new URL(i.src).origin===location.origin).map(i=>i.decode()));return true}')
@@ -72,7 +63,7 @@ with sync_playwright() as p:
             assert page.locator('.language-switch').is_visible()
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),(name,lang)
             assert page.locator('link[rel="canonical"]').get_attribute('href').endswith(('en/' if lang=='en' else '/')+name)
-            if lang=='en': assert page.locator('h2').inner_text() in ['Need help?','Privacy policy']
+            if lang=='en': assert page.locator('h1').inner_text() in ['Support','Privacy policy']
             print(name+' '+lang+': localized content, SEO and mobile layout pass',flush=True)
             context.close()
     # Explicit shared URLs take priority over stored preferences and browser language.

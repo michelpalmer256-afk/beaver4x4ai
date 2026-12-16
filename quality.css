@@ -272,3 +272,32 @@
 @keyframes ignitionNightSafety{to{opacity:0}}
 .welcome-hero.is-complete .ignition-night{opacity:0;animation:none;will-change:auto}
 @media(prefers-reduced-motion:reduce){.js-ignition .ignition-night{opacity:0!important;animation:none!important;will-change:auto}}
+
+/* December 2026: new artwork, Copilot mascot and six features. */
+.brand-emblem{object-fit:cover;background:#000}
+.welcome-title{line-height:1.05;width:auto!important}
+.welcome-title::before{display:none}
+.welcome-title .welcome-logo{width:min(260px,62vw)}
+.welcome-name{display:block;font-size:clamp(44px,5.4vw,76px);font-weight:900;letter-spacing:-.04em;margin-top:6px}
+.features{grid-template-columns:repeat(3,minmax(0,1fr))}
+.copilot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center}
+.copilot-chat{padding:26px;border-radius:24px;background:#050b0aeb;border:1px solid #7dffbf2e}
+.copilot-chat p{margin:0;font-size:17px;line-height:1.5;color:#f1f9f4}
+.copilot-chat .chat-me{margin:0 0 18px auto;width:fit-content;max-width:85%;padding:14px 18px;border-radius:20px;background:#12332c}
+.chat-beaver{display:flex;gap:12px;align-items:flex-end}
+.chat-beaver img{width:96px;height:auto;flex:none}
+.copilot-chat .chat-beaver p{padding:14px 18px;border-radius:20px;background:#1d2321}
+.moods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;list-style:none;margin:26px 0 0;padding:20px 0 0;border-top:1px solid #7dffbf24;text-align:center}
+.moods img{display:block;width:100%;height:auto}
+.moods span{display:block;margin-top:8px;font-size:13px;color:#b9cfc3}
+.grid.beaver-vehicle-gallery{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.beaver-vehicle-gallery .vehicle{min-height:0!important;aspect-ratio:8/5}
+.beaver-vehicle-gallery .vehicle img,.beaver-vehicle-gallery .vehicle:nth-child(n) img{inset:0!important;height:100%!important;object-fit:cover!important;object-position:center!important}
+.beaver-vehicle-gallery .vehicle .info::before{display:none}
+#depart .section-landscape img{object-position:78% center}
+@media(max-width:900px){.features{grid-template-columns:repeat(2,minmax(0,1fr))}.copilot{grid-template-columns:minmax(0,1fr);gap:34px}}
+@media(max-width:760px){
+ .grid.beaver-vehicle-gallery{grid-template-columns:minmax(0,1fr)!important}
+ .copilot-chat{padding:18px}.copilot-chat p{font-size:16px}.chat-beaver img{width:76px}.moods{gap:6px}.moods span{font-size:12px}
+}
+@media(max-width:480px){.features{grid-template-columns:minmax(0,1fr)}.feature{min-height:0}}

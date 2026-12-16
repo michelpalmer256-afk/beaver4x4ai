@@ -9,11 +9,11 @@ ROOT = Path(__file__).resolve().parents[1]
 BASE = 'https://michelpalmer256-afk.github.io/beaver4x4ai/'
 PAGES = ['index.html', 'assistance.html', 'confidentialite.html']
 COPY = json.loads((ROOT / 'locales/en.json').read_text())
-UNCHANGED = {'BEAVER','4X4AI','4X4 AI','PRÉPARE · EXPLORE · PARTAGE','‹','›','☰','Land Cruiser','Patrol','Defender','Wrangler','IMAC','iMac','APPLE WATCH','Apple Watch','IPHONE DUO','iPhone Duo','·','▲','FR','EN','|','Français','English'}
+UNCHANGED = {'BEAVER','4X4','Beaver 4x4','PRÉPARE · EXPLORE · PARTAGE','‹','›','☰','IMAC','iMac','APPLE WATCH','Apple Watch','IPHONE DUO','iPhone Duo','·','▲','FR','EN','|','Français','English'}
 DESCRIPTIONS = {
- 'index.html': ('Beaver4x4 AI : garage numérique, copilote IA, Trails et communauté pour préparer, explorer et partager tes aventures tout-terrain.', 'Discover Beaver4x4 AI: a digital garage, AI copilot, Trails and a community to help you prepare, explore and share your off-road adventures.'),
- 'assistance.html': ('Assistance Beaver4x4 AI : informations utiles pour obtenir de l’aide concernant l’application.', 'Beaver4x4 AI support: information on getting help with the app.'),
- 'confidentialite.html': ('Informations de confidentialité de Beaver4x4 AI et état de préparation de la politique officielle.', 'Beaver4x4 AI privacy information and the status of the official privacy policy.')
+ 'index.html': ('Beaver 4x4 : Garage, Copilote, Trails, CB et Club réunis dans une app iPhone pour préparer, explorer et partager tes sorties tout-terrain.', 'Beaver 4x4: Garage, Copilot, Trails, CB and Club in one iPhone app to prepare, explore and share your off-road trips.'),
+ 'assistance.html': ('Assistance Beaver 4x4 : contact et réponses aux questions fréquentes sur l’app.', 'Beaver 4x4 support: contact details and answers to common questions about the app.'),
+ 'confidentialite.html': ('Politique de confidentialité de Beaver 4x4 : données utilisées, stockage, durée et suppression.', 'Beaver 4x4 privacy policy: data used, storage, retention and deletion.')
 }
 
 def seo(page, lang):
@@ -21,7 +21,7 @@ def seo(page, lang):
     fr, en = BASE + suffix, BASE + 'en/' + suffix
     description = DESCRIPTIONS[page][lang == 'en']
     url = en if lang == 'en' else fr
-    title = {'index.html':'Beaver4x4 AI — Prépare · Explore · Partage', 'assistance.html':'Assistance — Beaver4x4 AI', 'confidentialite.html':'Confidentialité — Beaver4x4 AI'}[page]
+    title = {'index.html':'Beaver 4x4 — Prépare · Explore · Partage', 'assistance.html':'Assistance — Beaver 4x4', 'confidentialite.html':'Confidentialité — Beaver 4x4'}[page]
     if lang == 'en': title = COPY[title]
     return f'''<!-- seo:start -->
 <meta name="description" content="{escape(description, quote=True)}">
@@ -33,6 +33,8 @@ def seo(page, lang):
 <meta property="og:title" content="{escape(title, quote=True)}">
 <meta property="og:description" content="{escape(description, quote=True)}">
 <meta property="og:url" content="{url}">
+<meta property="og:image" content="{BASE}assets/partage-1200x630.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:locale" content="{'en_US' if lang == 'en' else 'fr_FR'}">
 <meta property="og:locale:alternate" content="{'fr_FR' if lang == 'en' else 'en_US'}">
 <!-- seo:end -->'''
@@ -40,6 +42,48 @@ def seo(page, lang):
 def add_seo(source, page, lang):
     source = re.sub(r'<!-- seo:start -->.*?<!-- seo:end -->', '', source, flags=re.S)
     return source.replace('</head>', seo(page, lang) + '</head>', 1)
+
+LEGAL = re.compile(r'<!-- legal:start -->.*?<!-- legal:end -->', re.S)
+
+def inline(text):
+    text = escape(text, quote=False)
+    text = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', text)
+    text = re.sub(r'\[([^\]]+)\]\(([^)]+)\)', r'<a href="\2">\1</a>', text)
+    text = re.sub(r'(?<!["\w])(https://[^\s<)]+[^\s<).])', r'<a href="\1">\1</a>', text)
+    return re.sub(r'(?<![\w:])([\w.]+@gmail\.com)', r'<a href="mailto:\1">\1</a>', text)
+
+def markdown(text):
+    """Small subset used by content/*.md: headings, lists, tables, paragraphs."""
+    out = []
+    for block in re.split(r'\n\s*\n', text.strip()):
+        paragraph, items, rows = [], [], []
+        def flush():
+            if paragraph: out.append('<p>' + '<br>'.join(paragraph) + '</p>')
+            if items: out.append('<ul>' + ''.join(f'<li>{i}</li>' for i in items) + '</ul>')
+            if rows:
+                head, *body = rows
+                out.append('<div class="legal-table"><table><thead><tr>' + ''.join(f'<th scope="col">{c}</th>' for c in head) + '</tr></thead><tbody>' + ''.join('<tr>' + ''.join(f'<td>{c}</td>' for c in r) + '</tr>' for r in body) + '</tbody></table></div>')
+            paragraph.clear(); items.clear(); rows.clear()
+        for line in block.splitlines():
+            heading = re.match(r'(#{2,3}) (.+)', line)
+            if heading:
+                flush(); level = len(heading[1]); out.append(f'<h{level}>{inline(heading[2])}</h{level}>')
+            elif line.startswith('- '):
+                if paragraph or rows: flush()
+                items.append(inline(line[2:]))
+            elif line.startswith('|'):
+                if paragraph or items: flush()
+                if not re.fullmatch(r'[|\-\s:]+', line): rows.append([inline(c.strip()) for c in line.strip('|').split('|')])
+            else:
+                if items or rows: flush()
+                paragraph.append(inline(line.strip()))
+        flush()
+    return '\n'.join(out)
+
+def legal(source, page, lang):
+    path = ROOT / 'content' / f'{Path(page).stem}.{lang}.md'
+    if not path.exists(): return source
+    return LEGAL.sub(lambda _: '<!-- legal:start -->\n' + markdown(path.read_text()) + '\n<!-- legal:end -->', source)
 
 class English(HTMLParser):
     def __init__(self):
@@ -89,10 +133,11 @@ def build(check=False):
     outputs = []
     for page in PAGES:
         original = (ROOT / page).read_text()
-        french = add_seo(original, page, 'fr')
-        parser = English(); parser.feed(french)
+        french = legal(add_seo(original, page, 'fr'), page, 'fr')
+        # Legal copy has its own reviewed English file and bypasses the string table.
+        parser = English(); parser.feed(LEGAL.sub('<!-- legal:start --><!-- legal:end -->', french))
         if parser.missing: raise ValueError(f'Missing translations in {page}: {sorted(parser.missing)}')
-        english = add_seo(''.join(parser.out), page, 'en')
+        english = legal(add_seo(''.join(parser.out), page, 'en'), page, 'en')
         english = re.sub(r'<(div|p|small)([^>]*)>PRÉPARE · EXPLORE · PARTAGE</\1>', r'<\1\2 lang="fr">PRÉPARE · EXPLORE · PARTAGE</\1>', english)
         outputs += [(ROOT/page, french),(ROOT/'en'/page, english)]
     sitemap = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
