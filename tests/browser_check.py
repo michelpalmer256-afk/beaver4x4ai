@@ -21,7 +21,7 @@ with sync_playwright() as p:
   fill=page.evaluate('''()=>{const g=document.querySelector('.beaver-vehicle-gallery');const c=[...g.children];c.forEach(n=>n.style.justifySelf='start');const cols=getComputedStyle(g).gridTemplateColumns.split(' ').map(parseFloat);const ok=c.every(n=>Math.abs(n.getBoundingClientRect().width-cols[0])<1);c.forEach(n=>n.style.justifySelf='');return ok}''')
   assert fill,'vehicle cards do not fill the gallery'
   assert page.locator('.moods img').count()==4
-  assert page.locator('.showcase-slide').count()==3
+  assert page.locator('.showcase-slide').count()==4
   assert page.locator('.vehicle strong').all_text_contents()==['Franchissement','Expédition','Bivouac','Atelier']
   assert page.locator('.is-placeholder').count()==0
   for image in page.locator('.vehicle img,.showcase-track img,.copilot-chat img,.photo img,.section-landscape img,.explore-card-photo').all():
