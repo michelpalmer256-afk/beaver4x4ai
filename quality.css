@@ -326,3 +326,9 @@
  .welcome-copy{text-align:center}.welcome-title .welcome-logo{margin-inline:auto}.welcome-actions{justify-content:center}
 }
 .journey-scene .journey-caption{margin:auto auto 0}
+
+/* App screenshots, December 2026 */
+#application .showcase-carousel{margin-top:40px}
+#application .showcase-slide{flex-basis:min(280px,calc(100% - 60px))}
+#application .showcase-slide .phone-shell{max-width:280px;aspect-ratio:1320/2868}
+@media(min-width:1000px){#application .showcase-track{justify-content:center;gap:48px}#application .showcase-arrow{display:none}}

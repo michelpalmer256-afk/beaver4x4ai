@@ -10,17 +10,18 @@ with sync_playwright() as p:
   page.goto(os.environ.get('BASE_URL', 'http://127.0.0.1:8000'),wait_until='domcontentloaded')
   page.wait_for_function("document.querySelector('.welcome-hero').classList.contains('is-complete')",timeout=9000)
   assert page.locator('.vehicle').count()==4
-  assert page.locator('.landscape-section').count()==8
+  assert page.locator('.landscape-section').count()==9
   assert page.locator('.explore-card-photo').count()==6
-  assert page.locator('main > section').evaluate_all('(nodes)=>nodes.map(n=>n.id)')==['accueil','fonctionnalites','copilote','vehicules','explore','horizon','club','futures-versions','depart']
+  assert page.locator('main > section').evaluate_all('(nodes)=>nodes.map(n=>n.id)')==['accueil','fonctionnalites','application','copilote','vehicules','explore','horizon','club','futures-versions','depart']
   assert page.locator('#depart').inner_text().find('Bientôt disponible sur l’App Store')>=0
   assert page.locator('#depart a').count()==0
   assert page.locator('.explore-scene').count()==0
   assert page.locator('.feature').count()==9
   assert page.locator('.moods img').count()==4
+  assert page.locator('.showcase-slide').count()==3
   assert page.locator('.vehicle strong').all_text_contents()==['Franchissement','Expédition','Bivouac','Atelier']
   assert page.locator('.is-placeholder').count()==0
-  for image in page.locator('.vehicle img,.copilot-chat img,.photo img,.section-landscape img,.explore-card-photo').all():
+  for image in page.locator('.vehicle img,.showcase-track img,.copilot-chat img,.photo img,.section-landscape img,.explore-card-photo').all():
    image.scroll_into_view_if_needed()
    image.evaluate('(img)=>img.decode()')
    assert image.evaluate('(img)=>img.naturalWidth > 0')
