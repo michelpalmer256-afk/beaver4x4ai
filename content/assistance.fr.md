@@ -15,7 +15,7 @@ Le Copilote complet demande un iPhone compatible Apple Intelligence, avec Apple 
 Vérifie que tu es connecté à iCloud (Réglages › [ton nom] › iCloud) et que tu as du réseau. Dans l'app, ouvre **Profil › Réglages › Assistance › Dépannage et état des services**, puis touche « Réessayer ».
 
 **Personne ne répond sur le CB.**
-Les canaux publics vont de 1 à 40. Le canal 16 est le point de rendez-vous conseillé. Tu peux aussi créer un canal privé pour ton groupe.
+Les canaux publics vont de 1 à 40. Le canal 16 est le point de rendez-vous conseillé.
 
 **Comment parler sur le CB ?**
 Rejoins un canal, puis maintiens **ÉMETTRE** pour parler et relâche pour envoyer. Glisse vers le haut pour annuler. Tu peux aussi écrire un message.

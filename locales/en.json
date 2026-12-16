@@ -79,7 +79,6 @@
   "Pars l’esprit tranquille.": "Head out with peace of mind.",
   "Choisis une heure de retour et un contact de sécurité. Rien n’est envoyé sans ton accord.": "Set a return time and a safety contact. Nothing is sent without your approval.",
   "Parle à ton groupe.": "Talk to your group.",
-  "40 canaux pour écrire ou parler en maintenant ÉMETTRE, et des canaux privés pour tes amis.": "40 channels to type or hold TRANSMIT to talk, and private channels for your friends.",
   "Partage tes sorties, tes photos et tes astuces, et lis les guides du Magazine.": "Share your trips, photos and tips, and read the Magazine guides.",
   "LE COPILOTE": "THE COPILOT",
   "Beaver connaît": "Beaver knows",
@@ -132,5 +131,6 @@
   "Je pars en sortie": "I’m heading out",
   "Beaver CB": "Beaver CB",
   "Écran de Beaver CB : poste radio sur le canal 08, messages vocaux et bouton Émettre": "Beaver CB screen: radio set on channel 08, voice messages and Transmit button",
-  "Maintiens, parle, ton groupe t’entend": "Hold, talk, your group hears you"
+  "Maintiens, parle, ton groupe t’entend": "Hold, talk, your group hears you",
+  "40 canaux comme sur une vraie CB : écris, ou maintiens ÉMETTRE pour parler.": "40 channels, like a real CB: type, or hold TRANSMIT to talk."
 }
