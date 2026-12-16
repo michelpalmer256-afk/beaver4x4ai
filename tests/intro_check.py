@@ -15,18 +15,20 @@ with sync_playwright() as p:
         assert page.locator('.ignition-layer').count()==3
         assert page.locator('.ignition-layer').evaluate_all('(nodes)=>nodes.every(n=>n.tagName==="DIV" && getComputedStyle(n).willChange==="opacity" && getComputedStyle(n).filter==="none")')
         assert page.locator('.ignition-night').evaluate('(n)=>n.previousElementSibling.tagName.toLowerCase()==="svg" && n.nextElementSibling.classList.contains("ignition-rings")')
-        initial_night=None
-        for elapsed, expected in [(0,[0,0,0]),(1150,[1,0,0]),(2100,[1,1,0]),(3100,[1,1,1])]:
-            values=page.evaluate('''time=>['.ignition-rings','.ignition-headlights','.ignition-roof'].map(selector=>{
+        # Lamps overlap in order, and the night lifts without pausing or jumping.
+        previous=None; nights=[]
+        for elapsed in range(0,3301,150):
+            values,darkness=page.evaluate('''time=>{const at=selector=>{
               const node=document.querySelector(selector);node.getAnimations().forEach(a=>{a.pause();a.currentTime=time});return Number(getComputedStyle(node).opacity);
-            })''',elapsed)
-            assert all(abs(a-b)<.02 for a,b in zip(values,expected)),(elapsed,values)
-            darkness=page.locator('.ignition-night').evaluate('(n,time)=>{n.getAnimations().forEach(a=>{a.pause();a.currentTime=time});return Number(getComputedStyle(n).opacity)}',elapsed)
-            if elapsed==0:
-                assert darkness>=.9
-                initial_night=darkness
-            elif elapsed==3100: assert darkness==0
-            else: assert 0<darkness<initial_night
+            };return [['.ignition-rings','.ignition-headlights','.ignition-roof'].map(at),at('.ignition-night')]}''',elapsed)
+            assert values[0]>=values[1]>=values[2],(elapsed,values)
+            if previous: assert all(now>=before for now,before in zip(values,previous)),(elapsed,values,previous)
+            previous=values; nights.append(darkness)
+        assert nights[0]>=.9 and nights[-1]==0 and previous==[1,1,1],(nights,previous)
+        steps=[before-now for before,now in zip(nights,nights[1:])]
+        assert min(steps)>=0 and max(steps)<.15,steps
+        peak=steps.index(max(steps))
+        assert all(x<=y+.002 for x,y in zip(steps[:peak],steps[1:peak+1])) and all(x+.002>=y for x,y in zip(steps[peak:],steps[peak+1:])),steps
         page.wait_for_function("document.querySelector('.welcome-hero').classList.contains('is-complete')",timeout=8500)
         assert page.locator('.welcome-hero').is_visible()
         assert page.locator('.ignition-night').evaluate('(n)=>getComputedStyle(n).opacity')=='0'
