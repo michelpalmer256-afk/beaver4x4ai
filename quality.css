@@ -363,3 +363,4 @@
 }
 .app-features b{text-wrap:balance}.app-features p{text-wrap:pretty}
 @media(min-width:1000px){#application .showcase-track{gap:30px}#application .showcase-slide{flex:1 1 0;max-width:280px}}
+@media(min-width:1000px){#application>.wrap{max-width:1320px}#application .showcase-track{gap:22px}}
