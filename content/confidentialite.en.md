@@ -1,4 +1,5 @@
-**Last updated: December 13, 2026**
+**Last updated: December 17, 2026**
+**Data controller: Michel Palmer**, a private individual, on a non-professional basis
 **Contact: beaver4x4ai@gmail.com**
 
 Beaver 4x4 is an app for off-road enthusiasts: Garage, Copilot, Trails, I'm Heading Out, Beaver CB and the Club. This page explains what data the app uses, where it goes, how long it is kept and how to delete everything.

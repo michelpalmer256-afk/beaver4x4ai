@@ -2,7 +2,7 @@
 
 ## Éditeur
 
-Le site et l'app Beaver 4x4 sont édités par un particulier, à titre non professionnel. L'app est gratuite, sans publicité ni achat intégré.
+Le site et l'app Beaver 4x4 sont édités par **Michel Palmer**, particulier, à titre non professionnel. Il est aussi directeur de la publication. L'app est gratuite, sans publicité ni achat intégré.
 
 Contact : **beaver4x4ai@gmail.com**
 

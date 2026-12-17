@@ -2,7 +2,7 @@
 
 ## Publisher
 
-The Beaver 4x4 website and app are published by a private individual on a non-professional basis. The app is free, with no ads and no in-app purchases.
+The Beaver 4x4 website and app are published by **Michel Palmer**, a private individual, on a non-professional basis. He is also the publication director. The app is free, with no ads and no in-app purchases.
 
 Contact: **beaver4x4ai@gmail.com**
 

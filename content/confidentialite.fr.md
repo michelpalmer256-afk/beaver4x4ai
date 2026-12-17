@@ -1,4 +1,5 @@
-**Dernière mise à jour : 13 décembre 2026**
+**Dernière mise à jour : 17 décembre 2026**
+**Responsable des données : Michel Palmer**, particulier, à titre non professionnel
 **Contact : beaver4x4ai@gmail.com**
 
 
