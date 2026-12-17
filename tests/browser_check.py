@@ -33,7 +33,7 @@ with sync_playwright() as p:
    href=a.get_attribute('href');assert page.locator(href).count()==1,href
   if width <= 760:
    assert page.locator('.beaver-vehicle-gallery').evaluate('(e)=>getComputedStyle(e).gridTemplateColumns.split(" ").length')==1
-  for path in ['confidentialite.html','assistance.html']:
+  for path in ['confidentialite.html','assistance.html','mentions-legales.html']:
    assert page.request.get(os.environ.get('BASE_URL','http://127.0.0.1:8000')+'/'+path).status==200
   print(json.dumps({'viewport':[width,height],'horizontalOverflow':False,'backgrounds':8,'vehicles':4}))
   page.close()

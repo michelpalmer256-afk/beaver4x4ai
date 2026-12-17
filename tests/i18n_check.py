@@ -53,7 +53,7 @@ with sync_playwright() as p:
             page.wait_for_function('lang=>document.documentElement.lang===lang',arg=other)
             print(f'{width}px {lang}: copy, responsive selector, assets, anchor switch and remembered choice pass',flush=True)
             context.close()
-    for name in ['assistance.html','confidentialite.html']:
+    for name in ['assistance.html','confidentialite.html','mentions-legales.html']:
         for lang in ['fr','en']:
             context=browser.new_context(locale='en-GB',viewport={'width':320,'height':740},reduced_motion='reduce')
             page=context.new_page()
@@ -63,7 +63,7 @@ with sync_playwright() as p:
             assert page.locator('.language-switch').is_visible()
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),(name,lang)
             assert page.locator('link[rel="canonical"]').get_attribute('href').endswith(('en/' if lang=='en' else '/')+name)
-            if lang=='en': assert page.locator('h1').inner_text() in ['Support','Privacy policy']
+            if lang=='en': assert page.locator('h1').inner_text() in ['Support','Privacy policy','Legal notice']
             print(name+' '+lang+': localized content, SEO and mobile layout pass',flush=True)
             context.close()
     # Explicit shared URLs take priority over stored preferences and browser language.

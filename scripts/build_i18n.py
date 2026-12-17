@@ -7,11 +7,12 @@ import re
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = 'https://michelpalmer256-afk.github.io/beaver4x4ai/'
-PAGES = ['index.html', 'assistance.html', 'confidentialite.html']
+PAGES = ['index.html', 'assistance.html', 'confidentialite.html', 'mentions-legales.html']
 COPY = json.loads((ROOT / 'locales/en.json').read_text())
 UNCHANGED = {'BEAVER','4X4','Beaver 4x4','PRÉPARE · EXPLORE · PARTAGE','‹','›','☰','IMAC','iMac','APPLE WATCH','Apple Watch','IPHONE DUO','iPhone Duo','·','▲','FR','EN','|','Français','English'}
 DESCRIPTIONS = {
  'index.html': ('Beaver 4x4 : Garage, Copilote, Trails, CB et Club réunis dans une app iPhone pour préparer, explorer et partager tes sorties tout-terrain.', 'Beaver 4x4: Garage, Copilot, Trails, CB and Club in one iPhone app to prepare, explore and share your off-road trips.'),
+ 'mentions-legales.html': ('Mentions légales du site et de l’app Beaver 4x4 : éditeur, hébergeur et contact.', 'Legal notice for the Beaver 4x4 website and app: publisher, host and contact.'),
  'assistance.html': ('Assistance Beaver 4x4 : contact et réponses aux questions fréquentes sur l’app.', 'Beaver 4x4 support: contact details and answers to common questions about the app.'),
  'confidentialite.html': ('Politique de confidentialité de Beaver 4x4 : données utilisées, stockage, durée et suppression.', 'Beaver 4x4 privacy policy: data used, storage, retention and deletion.')
 }
@@ -21,7 +22,7 @@ def seo(page, lang):
     fr, en = BASE + suffix, BASE + 'en/' + suffix
     description = DESCRIPTIONS[page][lang == 'en']
     url = en if lang == 'en' else fr
-    title = {'index.html':'Beaver 4x4 — Prépare · Explore · Partage', 'assistance.html':'Assistance — Beaver 4x4', 'confidentialite.html':'Confidentialité — Beaver 4x4'}[page]
+    title = {'index.html':'Beaver 4x4 — Prépare · Explore · Partage', 'assistance.html':'Assistance — Beaver 4x4', 'mentions-legales.html':'Mentions légales — Beaver 4x4', 'confidentialite.html':'Confidentialité — Beaver 4x4'}[page]
     if lang == 'en': title = COPY[title]
     return f'''<!-- seo:start -->
 <meta name="description" content="{escape(description, quote=True)}">
